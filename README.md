@@ -878,3 +878,45 @@ Example:
 sector = compass.sector([compass(90), compass(120), compass(150)])
 median = sector.median()  # Returns 120.0
 ```
+
+### Sector.arc()
+
+| Type | Returns |
+| ---- | ------- |
+| Float | degrees (0-180) |
+
+Returns the smallest angular distance between the sector's minimum and maximum headings. This is circle-aware: a sector from 350° to 10° has an arc of 20°. Note that for sectors whose headings span more than 180°, this returns the shorter way around, which can be smaller than the clockwise span from `min()` to `max()`. Raises ValueError if the sector is empty.
+
+Example:
+```python
+sector = compass.sector([compass(348.75, 4), compass(11.25, 4)])
+sector.arc()  # Returns 22.5
+```
+
+## Points of Wind
+
+Points of wind describe a heading relative to the direction the wind is coming from (for example, "Beam Reach" or "Close Hauled" in sailing). They are available in every language supported by the compass data, through the `Wind` object.
+
+Point-of-wind names are defined in `pow_data.json`. Each entry's azimuth is a relative bearing from the wind (0° is head to wind, 180° is running), and offsets are folded to 0–180° so port and starboard share a name.
+
+```python
+from compassheadinglib import Compass, Wind
+from compassheadinglib.de import Wind as WindDE
+
+Compass.pointOfWind(90, 0).name        # 'Beam Reach'  (heading 90, wind from north)
+Compass.pointOfWind(270, 0).name       # 'Beam Reach'  (port side)
+Compass.pointOfWind(90, 90).name       # 'Head to Wind' (wind from east)
+
+Compass.findHeading(90, 1).pointOfWind(0).name   # 'Beam Reach'
+WindDE.pointOfWind(90, 0).name                   # 'Halber Wind'
+```
+
+### Compass.pointOfWind(Float *bearing*, Float *wind*, Int *order* = 3)
+### Heading.pointOfWind(Float *wind*, Int *order* = 3)
+
+Returns the point-of-wind Heading for `bearing` when the wind is coming from `wind`. The returned Heading's `azimuth` is the relative bearing (0–180), not a compass bearing.
+
+### Heading.inFamily(String *family*, Float *reference*, Int *order* = 3)
+### Compass.inFamily(String *family*, Float *bearing*, Float *reference*, Int *order* = 3)
+
+Generic form of the above for any direction family. Currently the only family is `'wind'`. Raises ValueError for an unknown family. Adding a new family (such as helm commands) means adding a JSON data file and registering it as a family in `__init__.py`.

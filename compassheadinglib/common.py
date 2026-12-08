@@ -1,6 +1,11 @@
 import math
 from numbers import Number
 
+# Registry of direction families (e.g. 'wind'), keyed by family name then language code.
+# Each family is a _Headings whose azimuths are relative bearings (0-180) rather than
+# compass bearings. New families can be added by loading another JSON data file.
+_families = {}
+
 def _instanceTypeCheck(inst,typeof):
     #tests if inst is of type typeof (or if typeof is a list any of the types in typeof) otherwise throws an error
     if not isinstance(typeof,list):
@@ -160,7 +165,20 @@ class Heading(object):
             self.langs,
             self.parent
         )
-    
+
+    def inFamily(self, family, reference, order=3):
+        """
+        Name this heading within another direction family, relative to a reference bearing.
+
+        Example: Compass.findHeading(90).inFamily('wind', 0) -> 'Beam Reach' (wind from north).
+        The returned Heading's azimuth is the relative bearing (0-180), not a compass bearing.
+        """
+        return self.parent.inFamily(family, self.azimuth, reference, order)
+
+    def pointOfWind(self, wind, order=3):
+        """Point of wind (e.g. 'Beam Reach') of this heading, given the wind's bearing."""
+        return self.inFamily('wind', wind, order)
+
 class Sector(list):
     #collection of Heading objects representing a sector of the compass
     def __init__(self, headings=None, parent=None):
@@ -354,6 +372,18 @@ class Sector(list):
         
         return max_heading
     
+    def arc(self):
+        """
+        Smallest angular distance (0-180) between the Sector's min and max headings.
+
+        Circle-aware: a Sector spanning 350 -> 10 has an arc of 20, not 340.
+        Note: for sectors whose headings span more than 180 degrees, this returns the
+        shorter way around, which is smaller than the clockwise span from min to max.
+        """
+        if not self:
+            raise ValueError('Cannot find arc of empty Sector')
+        return self._angular_distance(self.min(), self.max())
+
     def relative_bearings(self):
         if not self:
             return []
@@ -465,8 +495,13 @@ class Sector(list):
 
 class _Headings(dict):
     #host object for a collection of headings (i.e. the Compass object)
-    def __init__(self,c):
+    def __init__(self,c,lang=None,family=None):
         self.iterlist__=[]
+        # set via object.__setattr__ because __setattr__ below routes names into the dict
+        object.__setattr__(self, '_lang', lang)
+        object.__setattr__(self, '_family', family)
+        if family is not None:
+            _families.setdefault(family, {})[lang] = self
         for i in c:
             h=Heading(
                 i['Heading'],
@@ -511,6 +546,33 @@ class _Headings(dict):
     def sector(self, headings=None):
         """Create a Sector with this Compass as the parent"""
         return Sector(headings, parent=self)
+
+    def relative(self, bearing, reference, order=3):
+        """
+        Heading for `bearing` measured relative to `reference`, using this family's data.
+        The offset is folded to 0-180 so port and starboard share a name.
+        """
+        rel = (float(bearing) - float(reference)) % 360
+        if rel > 180:
+            rel = 360 - rel
+        return self.findHeading(rel, order)
+
+    def inFamily(self, family, bearing, reference, order=3):
+        """
+        Name `bearing` within the named direction family, relative to `reference`,
+        in the language of this object.
+        """
+        try:
+            fam = _families[family][self._lang]
+        except KeyError:
+            raise ValueError(
+                "No direction family {!r} for language {!r}".format(family, self._lang)
+            )
+        return fam.relative(bearing, reference, order)
+
+    def pointOfWind(self, bearing, wind, order=3):
+        """Point of wind (e.g. 'Beam Reach') for `bearing` when the wind is from `wind`."""
+        return self.inFamily('wind', bearing, wind, order)
     
     def asList(self):
         return [i.asDict() for i in self]

@@ -1,0 +1,92 @@
+[
+  {
+    "Lang": {
+      "EN":{"Heading":"Head to Wind","Abbreviation":"HTW"},
+      "DE":{"Heading":"Gegen den Wind","Abbreviation":"GdW"},
+      "ES":{"Heading":"Contra el viento","Abbreviation":"CV"},
+      "PT":{"Heading":"Contra o vento","Abbreviation":"CV"},
+      "FR":{"Heading":"Vent debout","Abbreviation":"VD"},
+      "CN":{"Heading":"迎风","Abbreviation":"迎"},
+      "HI":{"Heading":"पवन के सामने","Abbreviation":"पसा"},
+      "JP":{"Heading":"ヘッドトゥウィンド","Abbreviation":"HTW"},
+      "KR":{"Heading":"맞바람","Abbreviation":"맞"},
+      "AR":{"Heading":"في مواجهة الريح","Abbreviation":"مو"}
+    },
+    "Azimuth":0, "Order":1
+  },
+  {
+    "Lang": {
+      "EN":{"Heading":"Close Hauled","Abbreviation":"CH"},
+      "DE":{"Heading":"Hoch am Wind","Abbreviation":"HaW"},
+      "ES":{"Heading":"Ceñida","Abbreviation":"CE"},
+      "PT":{"Heading":"Bolina","Abbreviation":"BL"},
+      "FR":{"Heading":"Près serré","Abbreviation":"PS"},
+      "CN":{"Heading":"近迫","Abbreviation":"近"},
+      "HI":{"Heading":"निकट पवन","Abbreviation":"निप"},
+      "JP":{"Heading":"クローズホールド","Abbreviation":"CH"},
+      "KR":{"Heading":"클로즈홀드","Abbreviation":"CH"},
+      "AR":{"Heading":"قريب من الريح","Abbreviation":"قر"}
+    },
+    "Azimuth":45, "Order":1
+  },
+  {
+    "Lang": {
+      "EN":{"Heading":"Close Reach","Abbreviation":"CR"},
+      "DE":{"Heading":"Scharfer Halbwind","Abbreviation":"ScH"},
+      "ES":{"Heading":"Ceñida abierta","Abbreviation":"CA"},
+      "PT":{"Heading":"Bolina folgada","Abbreviation":"BF"},
+      "FR":{"Heading":"Près bon plein","Abbreviation":"PBP"},
+      "CN":{"Heading":"近横","Abbreviation":"近横"},
+      "HI":{"Heading":"तिरछा निकट पवन","Abbreviation":"तनि"},
+      "JP":{"Heading":"クローズリーチ","Abbreviation":"CR"},
+      "KR":{"Heading":"클로즈리치","Abbreviation":"CR"},
+      "AR":{"Heading":"نصف قريب من الريح","Abbreviation":"نق"}
+    },
+    "Azimuth":67.5, "Order":2
+  },
+  {
+    "Lang": {
+      "EN":{"Heading":"Beam Reach","Abbreviation":"BR"},
+      "DE":{"Heading":"Halber Wind","Abbreviation":"HW"},
+      "ES":{"Heading":"Través","Abbreviation":"TR"},
+      "PT":{"Heading":"Través","Abbreviation":"TR"},
+      "FR":{"Heading":"Travers","Abbreviation":"TR"},
+      "CN":{"Heading":"横风","Abbreviation":"横"},
+      "HI":{"Heading":"पार्श्व पवन","Abbreviation":"पापा"},
+      "JP":{"Heading":"ビームリーチ","Abbreviation":"BR"},
+      "KR":{"Heading":"빔리치","Abbreviation":"BR"},
+      "AR":{"Heading":"عمودي على الريح","Abbreviation":"عم"}
+    },
+    "Azimuth":90, "Order":1
+  },
+  {
+    "Lang": {
+      "EN":{"Heading":"Broad Reach","Abbreviation":"BdR"},
+      "DE":{"Heading":"Raumschots","Abbreviation":"RS"},
+      "ES":{"Heading":"Largo","Abbreviation":"LG"},
+      "PT":{"Heading":"Largo","Abbreviation":"LG"},
+      "FR":{"Heading":"Largue","Abbreviation":"LG"},
+      "CN":{"Heading":"斜顺风","Abbreviation":"斜"},
+      "HI":{"Heading":"तिरछा अनुकूल पवन","Abbreviation":"तअप"},
+      "JP":{"Heading":"ブロードリーチ","Abbreviation":"BdR"},
+      "KR":{"Heading":"브로드리치","Abbreviation":"BdR"},
+      "AR":{"Heading":"مائل مع الريح","Abbreviation":"مم"}
+    },
+    "Azimuth":135, "Order":1
+  },
+  {
+    "Lang": {
+      "EN":{"Heading":"Running","Abbreviation":"RN"},
+      "DE":{"Heading":"Vor dem Wind","Abbreviation":"VdW"},
+      "ES":{"Heading":"Popa","Abbreviation":"PP"},
+      "PT":{"Heading":"Popa","Abbreviation":"PP"},
+      "FR":{"Heading":"Vent arrière","Abbreviation":"VA"},
+      "CN":{"Heading":"顺风","Abbreviation":"顺"},
+      "HI":{"Heading":"अनुकूल पवन","Abbreviation":"अप"},
+      "JP":{"Heading":"ランニング","Abbreviation":"RN"},
+      "KR":{"Heading":"러닝","Abbreviation":"RN"},
+      "AR":{"Heading":"مع الريح","Abbreviation":"مع"}
+    },
+    "Azimuth":180, "Order":1
+  }
+]
