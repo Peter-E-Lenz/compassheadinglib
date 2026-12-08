@@ -1,16 +1,12 @@
 # compassheadinglib/__init__.py
 # Importing submodules to make them accessible at the package level
 from .common import _Headings
-from importlib.resources import files as import_files
-from json import load as __json_load
+from ._data import load_data as __load_data
 import sys as __sys
 import types as __types
 
-with import_files('compassheadinglib').joinpath('compass_data.json').open('r', encoding='utf-8') as json_file:
-    __raw_compass = __json_load(json_file)
-
-with import_files('compassheadinglib').joinpath('pow_data.json').open('r', encoding='utf-8') as json_file:
-    __raw_wind = __json_load(json_file)
+__raw_compass = __load_data('compass_data.json')
+__raw_wind = __load_data('pow_data.json')
 
 #get all langs
 __langs = list(__raw_compass[0]['Lang'].keys())
